@@ -80,14 +80,16 @@ function scanMessage(){
  let found=[];
  const text=input.toLowerCase();
 
- const patterns=[
-  {words:["urgent","immediately","act now","account blocked","account suspended"],points:2,label:"Urgent or threatening language"},
-  {words:["otp","password","pin number","cvv","bank details"],points:3,label:"Request for sensitive information"},
-  {words:["claim your prize","you have won","free gift","lottery winner"],points:2,label:"Unexpected prize or reward claim"},
-  {words:["send money","pay now","transfer money","processing fee"],points:2,label:"Request for payment or money transfer"},
-  {words:["verify your account","click here","update your account"],points:2,label:"Request to verify or update an account"},
-  {words:["remote access","install this app","screen sharing"],points:2,label:"Possible remote access request"}
- ];
+ 
+const patterns=[
+ {words:["urgent","immediately","act now","account blocked","account suspended","तुरंत","जल्दी करें","खाता बंद","खाता ब्लॉक","તાત્કાલિક","તરત જ","ખાતું બંધ","ખાતું બ્લોક"],points:2,label:"Urgent or threatening language / जल्दबाजी या धमकी"},
+ {words:["otp","password","pin number","cvv","bank details","ओटीपी","पासवर्ड","पिन नंबर","बैंक की जानकारी","ઓટીપી","પાસવર્ડ","પિન નંબર","બેંકની વિગતો"],points:3,label:"Request for sensitive information / गोपनीय जानकारी माँगना"},
+ {words:["claim your prize","you have won","free gift","lottery winner","इनाम जीता","लॉटरी","मुफ्त उपहार","आप जीत गए","ઇનામ જીત્યું","લોટરી","મફત ભેટ"],points:2,label:"Unexpected prize or reward claim / नकली इनाम का संकेत"},
+ {words:["send money","pay now","transfer money","processing fee","पैसे भेजें","अभी भुगतान करें","रकम ट्रांसफर","प्रोसेसिंग फीस","પૈસા મોકલો","હમણાં ચૂકવો","ટ્રાન્સફર કરો","પ્રોસેસિંગ ફી"],points:2,label:"Request for payment / पैसे माँगने का संकेत"},
+ {words:["verify your account","click here","update your account","खाता सत्यापित करें","यहाँ क्लिक करें","अकाउंट अपडेट करें","તમારું ખાતું ચકાસો","અહીં ક્લિક કરો","ખાતું અપડેટ કરો"],points:2,label:"Suspicious account verification / संदिग्ध खाता सत्यापन"},
+ {words:["remote access","install this app","screen sharing","रिमोट एक्सेस","ऐप इंस्टॉल करें","स्क्रीन शेयरिंग","રિમોટ એક્સેસ","આ એપ ઇન્સ્ટોલ કરો","સ્ક્રીન શેરિંગ"],points:2,label:"Possible remote access request / रिमोट एक्सेस का संकेत"}
+];
+
 
  patterns.forEach(item=>{
   if(item.words.some(word=>text.includes(word))){
