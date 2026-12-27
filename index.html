@@ -134,6 +134,7 @@ urls.forEach(url=>{
   }
 });
 
+ 
  score=Math.min(score,10);
  let level="LOW RISK";
  if(score>=5) level="HIGH RISK";
@@ -141,6 +142,7 @@ urls.forEach(url=>{
 
  risk.textContent=level;
  summary.textContent="Prototype risk score: "+score+"/10. This is an automated warning based on simple text patterns, not a verified security verdict.";
+
  warnings.innerHTML="";
 
  if(found.length===0){
@@ -156,7 +158,42 @@ urls.forEach(url=>{
  }
 
  advice.textContent="Safety advice: Do not click suspicious links or share OTPs, passwords or banking details. Verify requests using the official website or phone number. A low score does not guarantee safety.";
+
+ let report=document.getElementById("reportDetails");
+ if(!report){
+  report=document.createElement("div");
+  report.id="reportDetails";
+  report.style.marginTop="18px";
+  report.style.padding="14px";
+  report.style.border="1px solid #405675";
+  report.style.borderRadius="9px";
+  result.appendChild(report);
+ }
+
+ report.innerHTML="";
+ const heading=document.createElement("h3");
+ heading.textContent="SECURITY REPORT";
+ report.appendChild(heading);
+
+ const date=document.createElement("p");
+ date.textContent="Scan Date & Time: "+new Date().toLocaleString();
+ report.appendChild(date);
+
+ const scanned=document.createElement("p");
+ scanned.textContent="Scanned Content: "+input.slice(0,300);
+ report.appendChild(scanned);
+
+ const status=document.createElement("p");
+ status.textContent="Final Risk: "+level+" ("+score+"/10)";
+ report.appendChild(status);
+
+ const disclaimer=document.createElement("p");
+ disclaimer.className="note";
+ disclaimer.textContent="This is a preliminary rule-based report, not a verified security verdict.";
+ report.appendChild(disclaimer);
+
  result.style.display="block";
+
 }
 </script>
 </body>
