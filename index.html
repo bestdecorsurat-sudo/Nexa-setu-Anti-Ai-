@@ -99,25 +99,40 @@ const patterns=[
  });
 
  const urls=input.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi)||[];
- urls.forEach(url=>{
-  const clean=url.toLowerCase();
-  if(clean.startsWith("http://")||clean.startsWith("www.")){
-   score++;
-   found.push("Link does not clearly use HTTPS");
+urls.forEach(url=>{
+  const clean=url.toLowerCase().replace(/[),.!?]+$/,"");
+  try {
+    const parsed=new URL(clean.startsWith("www.")?"https://"+clean:clean);
+    const host=parsed.hostname;
+    if(parsed.protocol!=="https:"){
+      score++;
+      found.push("Website does not use HTTPS");
+    }
+    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
+      score+=2;
+      found.push("Link uses a numeric IP address");
+    }
+    if(host.includes("xn--")){
+      score+=2;
+      found.push("Domain uses encoded characters");
+    }
+    if(host.split(".").length>4){
+      score++;
+      found.push("Domain has an unusually complex subdomain");
+    }
+    if(host.length>40){
+      score++;
+      found.push("Unusually long domain name");
+    }
+    if(parsed.username||parsed.password){
+      score+=2;
+      found.push("Link contains unusual login information");
+    }
+  } catch(e) {
+    score+=2;
+    found.push("Link could not be parsed correctly");
   }
-  if(/https?:\/\/\d{1,3}(\.\d{1,3}){3}/i.test(clean)){
-   score+=2;
-   found.push("Link uses a numeric IP address");
-  }
-  if(clean.includes("@")){
-   score+=2;
-   found.push("Link contains an unusual @ character");
-  }
-  if(clean.length>100){
-   score++;
-   found.push("Unusually long web link");
-  }
- });
+});
 
  score=Math.min(score,10);
  let level="LOW RISK";
