@@ -67,9 +67,14 @@ button.onclick=async()=>{
   const data=await response.json();
   if(!response.ok)throw new Error(data.message||data.error||"Request failed");
   let report=data.analysis;
-  if(typeof report==="string"){
-   try{report=JSON.parse(report)}catch(e){}
-  }
+if(typeof report==="string"){
+  report=report.trim()
+    .replace(/^```(?:json)?\s*/i,"")
+    .replace(/\s*```$/,"");
+  try{
+    report=JSON.parse(report);
+  }catch(e){}
+}
   if(typeof report==="string"){
    details.textContent=report;
   }else{
