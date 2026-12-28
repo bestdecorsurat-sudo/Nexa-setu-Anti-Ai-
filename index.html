@@ -403,7 +403,44 @@ aiResult.textContent="AI is analyzing...";
 report.appendChild(aiResult);
 
 const aiAnalysis=await analyzeWithAI(input);
-aiResult.textContent=aiAnalysis;
+try {
+ const clean=aiAnalysis.replace(/```json|```/g,"").trim();
+ const data=JSON.parse(clean);
+
+ aiResult.innerHTML="";
+
+ const riskCard=document.createElement("h3");
+ riskCard.textContent="🚨 AI DETECTED RISK: "+(data.risk_level||"UNKNOWN");
+ aiResult.appendChild(riskCard);
+
+ function addSection(title,items){
+  const h=document.createElement("h4");
+  h.textContent=title;
+  aiResult.appendChild(h);
+
+  if(Array.isArray(items)){
+   const ul=document.createElement("ul");
+   items.forEach(item=>{
+    const li=document.createElement("li");
+    li.textContent=item;
+    ul.appendChild(li);
+   });
+   aiResult.appendChild(ul);
+  }else{
+   const p=document.createElement("p");
+   p.textContent=items||"Not provided";
+   aiResult.appendChild(p);
+  }
+ }
+
+ addSection("Reasons",data.reasons);
+ addSection("Warning Signs",data.warning_signs);
+ addSection("Recommended Action",data.recommended_action);
+ addSection("AI Confidence",data.confidence_note);
+
+}catch(error){
+ aiResult.textContent=aiAnalysis;
+}
  result.style.display="block";
  result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
