@@ -256,7 +256,7 @@ footer{text-align:center;padding:25px 12px;color:#8299b4;font-size:12px;line-hei
 <script>
 let totalScans=0;
 
-function scanMessage(){
+async function scanMessage(){
  const input=document.getElementById("message").value.trim();
  const result=document.getElementById("result");
  const risk=document.getElementById("risk");
@@ -394,10 +394,39 @@ function scanMessage(){
  disclaimer.textContent=
  "Preliminary rule-based report. Not a verified security verdict.";
  report.appendChild(disclaimer);
+const aiHeading=document.createElement("h3");
+aiHeading.textContent="🤖 AI SECURITY ANALYSIS";
+report.appendChild(aiHeading);
 
+const aiResult=document.createElement("p");
+aiResult.textContent="AI is analyzing...";
+report.appendChild(aiResult);
+
+const aiAnalysis=await analyzeWithAI(input);
+aiResult.textContent=aiAnalysis;
  result.style.display="block";
  result.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+ async function analyzeWithAI(message){
+ try{
+  const response=await fetch(
+   "https://nexa-setu-anti-ai.bestdecorsurat.workers.dev/api/analyze",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt:message})
+   }
+  );
+
+  if(!response.ok) throw new Error("AI connection failed");
+
+  const data=await response.json();
+  return data.analysis || "AI analysis unavailable.";
+
+ }catch(error){
+  return "AI analysis unavailable. Rule-based scan is still active.";
+ }
+     }
 </script>
 
 </body>
