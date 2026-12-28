@@ -4,60 +4,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXA SETU ANTI-AI | AI Security Director</title>
+<title>NEXA SETU ANTI-AI | Cyber Defense Center</title>
 <style>
+:root {
+ --bg:#050B18; --panel:#0D1930; --line:#1D3558;
+ --blue:#36B9FF; --text:#EAF4FF; --muted:#91A9C8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:#edf5ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#0c203b;border-bottom:1px solid #23476c}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#55b8ff}
-.tag{font-size:12px;color:#a7bfd9;margin-top:7px}
-main{max-width:760px;margin:25px auto;padding:15px}
-.panel{background:#102640;border:1px solid #24496e;border-radius:16px;padding:20px;margin-bottom:18px}
-h2{font-size:19px;margin-top:0}
-p{color:#b5c9df;line-height:1.6}
-textarea{width:100%;min-height:145px;background:#07182c;border:1px solid #355879;border-radius:10px;padding:14px;color:white;font-size:15px;resize:vertical}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#087de5,#16b5ed);color:white;font-weight:bold;font-size:15px;margin-top:14px}
-button:disabled{opacity:.5}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+ background-image:radial-gradient(ellipse at 50% 0%,#12315a 0%,#050B18 65%);
+ min-height:100vh;
+}
+header{
+ padding:19px 16px;border-bottom:1px solid var(--line);
+ background:#081329eF;position:relative;overflow:hidden;
+}
+header:after{
+ content:"";position:absolute;left:-100%;bottom:0;width:100%;height:2px;
+ background:linear-gradient(90deg,transparent,#36B9FF,transparent);
+ animation:scan 5s linear infinite;
+}
+@keyframes scan{to{left:100%}}
+.brand{display:flex;align-items:center;gap:12px;max-width:900px;margin:auto}
+.logo{
+ width:45px;height:45px;border-radius:14px;
+ display:grid;place-items:center;background:#123B63;
+ border:1px solid #2876AE;color:#62D0FF;font-size:24px;
+ box-shadow:0 0 20px #168bdb44;
+}
+.brandname{font-weight:900;letter-spacing:1.5px;font-size:20px}
+.brandname span{color:var(--blue)}
+.subtitle{font-size:10px;color:#9CB9D9;letter-spacing:2px;margin-top:5px}
+.status{margin-left:auto;font-size:10px;color:#53E4A5}
+.status:before{content:"●";margin-right:6px}
+main{max-width:850px;margin:28px auto;padding:0 15px}
+.hero{text-align:center;margin-bottom:25px}
+.eyebrow{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(25px,6vw,38px);margin:12px 0 8px}
+.hero p{color:var(--muted);font-size:14px;line-height:1.6}
+.panel{
+ background:linear-gradient(145deg,#10213d,#0A1529);
+ border:1px solid var(--line);border-radius:19px;
+ padding:20px;margin-bottom:17px;
+ box-shadow:0 12px 35px #0005;
+}
+.panelhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.symbol{color:var(--blue);font-size:21px}
+h2{font-size:17px;margin:0}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+textarea{
+ width:100%;min-height:145px;padding:15px;
+ background:#050F20;border:1px solid #29466C;
+ border-radius:12px;color:white;font-size:15px;
+ resize:vertical;outline:none;
+}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 15px #168bdb33}
+button{
+ width:100%;margin-top:14px;padding:16px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#0879D7,#16B9ED);
+ color:white;font-size:14px;font-weight:900;letter-spacing:1px;
+ cursor:pointer;box-shadow:0 7px 22px #078de544;
+}
+button:disabled{opacity:.6;cursor:wait}
 #result{display:none}
-.risk{font-size:27px;font-weight:bold;margin:12px 0}
-.item{padding:12px;background:#0a1d32;border-radius:9px;margin:9px 0;color:#dcecff;line-height:1.5}
-.small{font-size:12px;color:#8eabc8}
-footer{text-align:center;padding:25px;color:#829bb6;font-size:12px}
+.resulttop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.riskbadge{
+ display:inline-block;padding:9px 15px;border-radius:30px;
+ font-weight:900;font-size:13px;letter-spacing:1px;
+}
+.riskmeter{
+ width:120px;height:120px;border-radius:50%;margin:20px auto;
+ display:grid;place-items:center;
+ background:conic-gradient(var(--risk) 0deg,var(--risk) var(--angle),#1b2d48 var(--angle));
+ position:relative;
+}
+.riskmeter:before{
+ content:"";position:absolute;inset:9px;border-radius:50%;background:#0B1830;
+}
+.meterinner{position:relative;text-align:center}
+.meterinner strong{display:block;font-size:24px;color:var(--risk)}
+.meterinner span{font-size:9px;color:var(--muted)}
+.reportitem{
+ background:#08162B;border:1px solid #1C3557;
+ border-radius:12px;padding:14px;margin-top:10px;
+ color:#D9E8F9;font-size:14px;line-height:1.55;
+}
+.reporttitle{font-size:12px;color:var(--blue);font-weight:bold;letter-spacing:1px;margin-top:20px}
+.reportitem:before{content:"◆";color:var(--blue);margin-right:9px;font-size:10px}
+.action{
+ border-left:3px solid var(--blue);background:#10233D;
+ border-radius:9px;padding:15px;margin-top:10px;line-height:1.6;
+}
+.confidence{font-size:13px;color:#B1C5DF;line-height:1.6}
+.footer{text-align:center;padding:25px 12px;color:#7189A8;font-size:11px;line-height:1.8}
+.loader{display:none;text-align:center;color:var(--blue);padding:18px}
+.pulse{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:480px){
+ .panel{padding:16px}
+ .brandname{font-size:17px}
+ .status{font-size:9px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">NEXA SETU ANTI-AI</div>
-<div class="tag">INTELLIGENT CYBERSECURITY • AI SECURITY DIRECTOR</div>
+ <div class="brand">
+  <div class="logo">⬡</div>
+  <div>
+   <div class="brandname">NEXA SETU <span>ANTI-AI</span></div>
+   <div class="subtitle">CYBER DEFENSE INTELLIGENCE</div>
+  </div>
+  <div class="status">SYSTEM ONLINE</div>
+ </div>
 </header>
+
 <main>
-<div class="panel">
-<h2>AI Message Security Scanner</h2>
-<p>Check suspicious messages, links and possible fraud attempts with AI analysis.</p>
-<textarea id="message" placeholder="Paste suspicious SMS, email or message here..."></textarea>
-<button id="analyze">ANALYZE WITH AI</button>
-<p class="small">Your message is sent to the AI service for analysis.</p>
-</div>
-<div class="panel" id="result">
-<h2>Security Analysis Report</h2>
-<div class="small">AI DETECTED RISK LEVEL</div>
-<div class="risk" id="risk">ANALYZING</div>
-<div id="details"></div>
-</div>
+ <section class="hero">
+  <div class="eyebrow">NEXT GENERATION SECURITY</div>
+  <h1>AI Cyber Defense Center</h1>
+  <p>Detect suspicious messages, identify fraud patterns<br>and protect yourself with AI-assisted intelligence.</p>
+ </section>
+
+ <section class="panel">
+  <div class="panelhead">
+   <div class="symbol">⌁</div>
+   <h2>Threat Intelligence Scanner</h2>
+  </div>
+  <p class="hint">Paste a suspicious SMS, email, link or message below for security analysis.</p>
+  <textarea id="message" maxlength="5000" placeholder="Paste your suspicious message here..."></textarea>
+  <button id="analyze">⬡ &nbsp; INITIATE AI SECURITY SCAN</button>
+  <div class="loader" id="loader"><span class="pulse">SCANNING MESSAGE • ANALYZING THREATS • PLEASE WAIT</span></div>
+  <p class="hint">Your message is sent to our AI service for analysis.</p>
+ </section>
+
+ <section class="panel" id="result">
+  <div class="resulttop">
+   <div>
+    <div class="eyebrow">THREAT INTELLIGENCE REPORT</div>
+    <h2 style="margin-top:8px">Security Analysis</h2>
+   </div>
+   <div class="riskbadge" id="badge">ANALYZED</div>
+  </div>
+  <div class="riskmeter" id="meter" style="--risk:#ff596b;--angle:300deg">
+   <div class="meterinner">
+    <strong id="risk">HIGH</strong>
+    <span>RISK LEVEL</span>
+   </div>
+  </div>
+  <div class="reporttitle">◈ REASONS DETECTED</div>
+  <div id="reasons"></div>
+  <div class="reporttitle">◈ WARNING SIGNS</div>
+  <div id="warnings"></div>
+  <div class="reporttitle">◈ RECOMMENDED ACTION</div>
+  <div class="action" id="action"></div>
+  <div class="reporttitle">◈ AI CONFIDENCE NOTE</div>
+  <div class="reportitem confidence" id="confidence"></div>
+  <p class="hint" style="margin-top:18px">AI-assisted assessment. Results may be imperfect and should be independently verified.</p>
+ </section>
 </main>
-<footer>NEXA SETU ANTI-AI • AI-assisted security analysis<br>AI results may be imperfect. Always verify suspicious messages independently.</footer>
+
+<footer class="footer">
+ NEXA SETU ANTI-AI<br>
+ INTELLIGENT CYBERSECURITY • AI SECURITY DIRECTOR<br>
+ Protecting people through intelligent technology.
+</footer>
+
 <script>
 const API="https://nexa-setu-anti-ai.bestdecorsurat.workers.dev/api/analyze";
 const button=document.getElementById("analyze");
+
+function addItems(id,items){
+ const box=document.getElementById(id);
+ box.replaceChildren();
+ if(!Array.isArray(items))items=[items||"No details provided"];
+ items.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="reportitem";
+  div.textContent=String(item);
+  box.appendChild(div);
+ });
+}
+
 button.onclick=async()=>{
  const message=document.getElementById("message").value.trim();
  if(!message){alert("Please enter a message first.");return;}
  button.disabled=true;
- button.textContent="AI IS ANALYZING...";
- const result=document.getElementById("result");
- const details=document.getElementById("details");
- result.style.display="block";
- details.textContent="Connecting to AI Security Director...";
+ button.textContent="AI SECURITY SCAN IN PROGRESS...";
+ document.getElementById("loader").style.display="block";
+ document.getElementById("result").style.display="none";
+
  try{
   const response=await fetch(API,{
    method:"POST",
@@ -66,40 +204,47 @@ button.onclick=async()=>{
   });
   const data=await response.json();
   if(!response.ok)throw new Error(data.message||data.error||"Request failed");
+
   let report=data.analysis;
-if(typeof report==="string"){
-  report=report.trim()
-    .replace(/^```(?:json)?\s*/i,"")
-    .replace(/\s*```$/,"");
-  try{
-    report=JSON.parse(report);
-  }catch(e){}
-}
   if(typeof report==="string"){
-   details.textContent=report;
-  }else{
-   const sections=[
-    ["Reasons",report.reasons],
-    ["Warning Signs",report.warning_signs]
-   ];
-   details.innerHTML="";
-   sections.forEach(([title,items])=>{
-    const h=document.createElement("h3");h.textContent=title;details.appendChild(h);
-    (Array.isArray(items)?items:[String(items||"No details provided")]).forEach(item=>{
-     const div=document.createElement("div");div.className="item";div.textContent=item;details.appendChild(div);
-    });
-   });
-   [["Recommended Action",report.recommended_action],["Confidence",report.confidence_note]].forEach(([title,value])=>{
-    const h=document.createElement("h3");h.textContent=title;details.appendChild(h);
-    const div=document.createElement("div");div.className="item";div.textContent=value||"Not provided";details.appendChild(div);
-   });
-   document.getElementById("risk").textContent=report.risk_level||"UNCERTAIN";
+   let cleaned=report.trim().replace(/^\s*```(?:json)?\s*/i,"").replace(/\s*```\s*$/,"").trim();
+   try{report=JSON.parse(cleaned)}catch(e){
+    const first=cleaned.indexOf("{");
+    const last=cleaned.lastIndexOf("}");
+    if(first>=0&&last>first){
+     try{report=JSON.parse(cleaned.slice(first,last+1))}catch(x){}
+    }
+   }
   }
+  if(!report||typeof report!=="object")throw new Error("AI returned an unreadable report. Please try again.");
+
+  const level=String(report.risk_level||"UNCERTAIN").toUpperCase();
+  let color="#A8B6CA",angle="120deg",label="UNCERTAIN";
+  if(level==="LOW"){color="#36D99A";angle="90deg";label="LOW RISK"}
+  else if(level==="MEDIUM"){color="#FFB547";angle="210deg";label="MEDIUM RISK"}
+  else if(level==="HIGH"){color="#FF596B";angle="300deg";label="HIGH RISK"}
+
+  document.getElementById("risk").textContent=level;
+  document.getElementById("badge").textContent=label;
+  document.getElementById("badge").style.color=color;
+  document.getElementById("badge").style.background=color+"20";
+  document.getElementById("badge").style.border="1px solid "+color;
+  document.getElementById("meter").style.setProperty("--risk",color);
+  document.getElementById("meter").style.setProperty("--angle",angle);
+
+  addItems("reasons",report.reasons);
+  addItems("warnings",report.warning_signs);
+  document.getElementById("action").textContent=report.recommended_action||"No recommendation provided.";
+  document.getElementById("confidence").textContent=report.confidence_note||"No confidence note provided.";
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(error){
-  details.textContent="Analysis error: "+error.message;
+  alert("Analysis error: "+error.message);
  }finally{
   button.disabled=false;
-  button.textContent="ANALYZE WITH AI";
+  button.textContent="⬡  INITIATE AI SECURITY SCAN";
+  document.getElementById("loader").style.display="none";
  }
 };
 </script>
