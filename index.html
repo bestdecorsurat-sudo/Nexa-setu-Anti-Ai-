@@ -410,7 +410,28 @@ try {
  aiResult.innerHTML="";
 
  const riskCard=document.createElement("h3");
- riskCard.textContent="🚨 AI DETECTED RISK: "+(data.risk_level||"UNKNOWN");
+ const level=(data.risk_level||"UNKNOWN").toUpperCase();
+
+riskCard.textContent="🚨 AI DETECTED RISK: "+level;
+riskCard.style.padding="14px";
+riskCard.style.borderRadius="12px";
+riskCard.style.display="inline-block";
+riskCard.style.fontWeight="bold";
+riskCard.style.margin="12px 0";
+
+if(level==="HIGH"){
+ riskCard.style.background="#451717";
+ riskCard.style.color="#ff5555";
+ riskCard.style.border="1px solid #ff3333";
+}else if(level==="MEDIUM"){
+ riskCard.style.background="#45300f";
+ riskCard.style.color="#ffbd45";
+ riskCard.style.border="1px solid #ffae00";
+}else{
+ riskCard.style.background="#123b2b";
+ riskCard.style.color="#42e69a";
+ riskCard.style.border="1px solid #20c779";
+}
  aiResult.appendChild(riskCard);
 
  function addSection(title,items){
