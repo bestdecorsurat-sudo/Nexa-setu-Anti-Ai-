@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXA SETU ANTI-AI | AI Security Director</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#edf5ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#0c203b;border-bottom:1px solid #23476c}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#55b8ff}
+.tag{font-size:12px;color:#a7bfd9;margin-top:7px}
+main{max-width:760px;margin:25px auto;padding:15px}
+.panel{background:#102640;border:1px solid #24496e;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin-top:0}
+p{color:#b5c9df;line-height:1.6}
+textarea{width:100%;min-height:145px;background:#07182c;border:1px solid #355879;border-radius:10px;padding:14px;color:white;font-size:15px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#087de5,#16b5ed);color:white;font-weight:bold;font-size:15px;margin-top:14px}
+button:disabled{opacity:.5}
+#result{display:none}
+.risk{font-size:27px;font-weight:bold;margin:12px 0}
+.item{padding:12px;background:#0a1d32;border-radius:9px;margin:9px 0;color:#dcecff;line-height:1.5}
+.small{font-size:12px;color:#8eabc8}
+footer{text-align:center;padding:25px;color:#829bb6;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXA SETU ANTI-AI</div>
+<div class="tag">INTELLIGENT CYBERSECURITY • AI SECURITY DIRECTOR</div>
+</header>
+<main>
+<div class="panel">
+<h2>AI Message Security Scanner</h2>
+<p>Check suspicious messages, links and possible fraud attempts with AI analysis.</p>
+<textarea id="message" placeholder="Paste suspicious SMS, email or message here..."></textarea>
+<button id="analyze">ANALYZE WITH AI</button>
+<p class="small">Your message is sent to the AI service for analysis.</p>
+</div>
+<div class="panel" id="result">
+<h2>Security Analysis Report</h2>
+<div class="small">AI DETECTED RISK LEVEL</div>
+<div class="risk" id="risk">ANALYZING</div>
+<div id="details"></div>
+</div>
+</main>
+<footer>NEXA SETU ANTI-AI • AI-assisted security analysis<br>AI results may be imperfect. Always verify suspicious messages independently.</footer>
+<script>
+const API="https://nexa-setu-anti-ai.bestdecorsurat.workers.dev/api/analyze";
+const button=document.getElementById("analyze");
+button.onclick=async()=>{
+ const message=document.getElementById("message").value.trim();
+ if(!message){alert("Please enter a message first.");return;}
+ button.disabled=true;
+ button.textContent="AI IS ANALYZING...";
+ const result=document.getElementById("result");
+ const details=document.getElementById("details");
+ result.style.display="block";
+ details.textContent="Connecting to AI Security Director...";
+ try{
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt:message})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||data.error||"Request failed");
+  let report=data.analysis;
+  if(typeof report==="string"){
+   try{report=JSON.parse(report)}catch(e){}
+  }
+  if(typeof report==="string"){
+   details.textContent=report;
+  }else{
+   const sections=[
+    ["Reasons",report.reasons],
+    ["Warning Signs",report.warning_signs]
+   ];
+   details.innerHTML="";
+   sections.forEach(([title,items])=>{
+    const h=document.createElement("h3");h.textContent=title;details.appendChild(h);
+    (Array.isArray(items)?items:[String(items||"No details provided")]).forEach(item=>{
+     const div=document.createElement("div");div.className="item";div.textContent=item;details.appendChild(div);
+    });
+   });
+   [["Recommended Action",report.recommended_action],["Confidence",report.confidence_note]].forEach(([title,value])=>{
+    const h=document.createElement("h3");h.textContent=title;details.appendChild(h);
+    const div=document.createElement("div");div.className="item";div.textContent=value||"Not provided";details.appendChild(div);
+   });
+   document.getElementById("risk").textContent=report.risk_level||"UNCERTAIN";
+  }
+ }catch(error){
+  details.textContent="Analysis error: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="ANALYZE WITH AI";
+ }
+};
+</script>
+</body>
+</html>
