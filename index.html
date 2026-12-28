@@ -404,7 +404,7 @@ const aiResult=document.createElement("p");
 aiResult.textContent="AI is analyzing...";
 report.appendChild(aiResult);
 
-const aiAnalysis=await analyzeWithAI(input);
+analyzeWithAI(input).then(aiAnalysis=>{
 try {
  const clean=aiAnalysis.replace(/```json|```/g,"").trim();
  const data=JSON.parse(clean);
@@ -464,6 +464,7 @@ if(level==="HIGH"){
 }catch(error){
  aiResult.textContent=aiAnalysis;
 }
+});
  result.style.display="block";
 result.scrollIntoView({behavior:"smooth",block:"nearest"});
 
