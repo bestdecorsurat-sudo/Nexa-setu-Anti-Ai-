@@ -70,21 +70,26 @@ font-weight:900;
 letter-spacing:1px;
 }
 
+
 .brand-name .brand-tricolour{
-  background:linear-gradient(
-    90deg,
-    #FF9933 0%,
-    #FFFFFF 50%,
-    #138808 100%
-  );
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  background:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  color:inherit;
+}
+
+.brand-name .brand-tricolour .nexa{
+  color:#FF9933;
+}
+
+.brand-name .brand-tricolour .setu{
+  color:#FFFFFF;
 }
 
 .brand-name .brand-anti{
   color:#138808;
 }
+  
 
 .tagline{
 font-size:10px;
@@ -574,9 +579,13 @@ main{padding:15px 12px 35px}
 <img src="nexa-setu-logo.png" alt="Nexa Setu Logo">
 <div>
 <div class="brand-name">
-  <span class="brand-tricolour">NEXA SETU</span>
-  <span class="brand-anti">ANTI-AI</span>
+  <span class="brand-tricolour">
+    <span class="nexa">NEXA</span>
+    <span class="setu"> SETU</span>
+  </span>
+  <span class="brand-anti"> ANTI-AI</span>
 </div>
+
 <div class="tagline">SMART DIGITAL SECURITY</div>
 </div>
 </div>
