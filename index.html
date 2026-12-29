@@ -289,23 +289,19 @@ footer{text-align:center;padding:25px 12px;color:#8299b4;font-size:12px;line-hei
 
   <div class="report" id="reportDetails"></div>
 
-  <div class="ai-box">
-   <div class="eyebrow">OPTIONAL CLOUD ANALYSIS</div>
-   <h3>🤖 AI Security Analysis</h3>
-   <p class="muted">
-    Your content is not sent to the AI server automatically.
-    Select the consent box and press the button below if you want
-    Cloudflare AI analysis.
-   </p>
-   <label class="consent">
-    <input type="checkbox" id="aiConsent">
-    <span>I agree to send the entered content to the Nexa Setu AI analysis server for additional analysis. I will not send passwords, OTPs or sensitive banking information.</span>
-   </label>
-   <button class="primary" id="aiButton" onclick="runAIAnalysis()" disabled>
-    🤖 ANALYZE WITH AI
-   </button>
-   <div id="aiResult" class="muted" style="margin-top:15px"></div>
+  
+<div class="ai-box">
+  <div class="eyebrow">NEXA SETU CLOUD INTELLIGENCE</div>
+  <h3>🤖 AI SECURITY ANALYSIS</h3>
+  <p class="muted">
+    Automatic AI analysis runs with every security scan.
+    Submitted content is processed by Nexa Setu Cloud AI.
+  </p>
+  <div id="aiResult" class="muted" style="margin-top:15px">
+    AI analysis will appear here after scanning.
   </div>
+</div>
+  
 
   <div class="button-row">
    <button class="secondary" onclick="copyReport()">📋 COPY REPORT</button>
@@ -477,7 +473,7 @@ function getLevel(score){
  return {level:"LOW RISK",riskClass:"low"};
 }
 
-function scanContent(){
+async function scanContent(){
  if(isScanning)return;
 
  const input=$("scanInput").value.trim();
@@ -581,7 +577,8 @@ function scanContent(){
     warnings:uniqueWarnings
   };
 
-  $("result").style.display="block";
+  $("aiResult").textContent="🤖 Nexa Setu AI is analyzing your content...";
+await runAIAnalysis();
 
   historyItems.unshift({
     date:lastReport.date,
@@ -696,26 +693,75 @@ function clearHistory(){
  renderHistory();
 }
 
-$("aiConsent").addEventListener("change",function(){
- $("aiButton").disabled=!this.checked;
-});
+
+
 
 async function runAIAnalysis(){
- if(!$("aiConsent").checked){
-  alert("Please provide consent first.");
-  return;
- }
-
  if(isAIWorking)return;
 
  isAIWorking=true;
- $("aiButton").disabled=true;
- $("aiResult").textContent=
-  "Cloud AI endpoint is not configured yet. Local security analysis remains available.";
+ $("aiResult").textContent="🤖 Connecting to Nexa Setu AI...";
 
- isAIWorking=false;
- $("aiButton").disabled=false;
+ try{
+  const prompt=`
+You are Nexa Setu AI Security Analyst.
+
+Analyze the following content for scams, phishing,
+fraud, suspicious links and online threats.
+
+Scan Type: ${currentMode}
+Local Risk Score: ${lastReport.score}/10
+Local Risk Level: ${lastReport.level}
+Warnings: ${lastReport.warnings.join(", ")}
+
+Submitted Content:
+${$("scanInput").value}
+
+Provide:
+1. Overall security assessment
+2. Risk level
+3. Reasons and warning signs
+4. Recommended safety actions
+5. Confidence and limitations
+
+Never claim a website is verified safe without evidence.
+`;
+
+  const response=await fetch(
+   "https://nexa-setu-anti-ai.bestdecorsurat.workers.dev/api/analyze",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt})
+   }
+  );
+
+  if(!response.ok){
+   throw new Error("HTTP "+response.status);
+  }
+
+  const data=await response.json();
+  const answer=data.reply||data.result;
+
+  if(!answer){
+   throw new Error("AI returned an empty response");
+  }
+
+  $("aiResult").textContent=answer;
+  $("aiResult").style.color="#65e6b0";
+  $("systemStatus").textContent="● AI ANALYSIS COMPLETE";
+
+ }catch(error){
+  console.error("AI Error:",error);
+  $("aiResult").textContent=
+   "AI connection failed: "+error.message;
+  $("aiResult").style.color="#ff8999";
+
+ }finally{
+  isAIWorking=false;
+ }
 }
+
 </script>
 
 </body>
