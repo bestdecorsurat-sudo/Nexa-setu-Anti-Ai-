@@ -565,4 +565,159 @@ function scanContent(){
   heading.textContent="📋 SECURITY REPORT";
   report.appendChild(heading);
 
-  addReportLine(report,"Scan Date & Time",new Date().toLocaleString(
+  
+  addReportLine(report,"Scan Date & Time",new Date().toLocaleString());
+  addReportLine(report,"Scan Type",currentMode==="url"?"URL ANALYSIS":"MESSAGE ANALYSIS");
+  addReportLine(report,"Risk Score",score+"/10");
+  addReportLine(report,"Risk Level",result.level);
+  addReportLine(report,"Detected Warnings",uniqueWarnings.length);
+  addReportLine(report,"URLs Detected",urlCount);
+
+  lastReport={
+    date:new Date().toLocaleString(),
+    mode:currentMode,
+    score:score,
+    level:result.level,
+    warnings:uniqueWarnings
+  };
+
+  $("result").style.display="block";
+
+  historyItems.unshift({
+    date:lastReport.date,
+    mode:currentMode,
+    level:result.level,
+    score:score
+  });
+
+  renderHistory();
+
+ }catch(error){
+  console.error("Scanner error:",error);
+  $("systemStatus").textContent="● SCAN ERROR";
+  alert("Scanner encountered an error. Please try again.");
+ }finally{
+  isScanning=false;
+  $("scanButton").disabled=false;
+  $("scanButton").textContent="⚡ START SECURITY SCAN";
+ }
+}
+
+function addReportLine(container,label,value){
+ const p=document.createElement("p");
+ const strong=document.createElement("strong");
+ strong.textContent=label+": ";
+ p.appendChild(strong);
+ p.appendChild(document.createTextNode(String(value)));
+ container.appendChild(p);
+}
+
+function renderHistory(){
+ const list=$("historyList");
+ list.innerHTML="";
+
+ if(historyItems.length===0){
+  list.innerHTML='<div class="empty">No scans yet. Your scan activity will appear here.</div>';
+  return;
+ }
+
+ historyItems.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="history-item";
+
+  const title=document.createElement("strong");
+  title.textContent=item.level+" — "+item.score+"/10";
+
+  const details=document.createElement("div");
+  details.textContent=item.date+" | "+item.mode.toUpperCase();
+
+  div.appendChild(title);
+  div.appendChild(details);
+  list.appendChild(div);
+ });
+}
+
+function getReportText(){
+ if(!lastReport)return "";
+
+ return [
+  "NEXA SETU ANTI-AI — SECURITY REPORT",
+  "Scan Date & Time: "+lastReport.date,
+  "Scan Type: "+lastReport.mode,
+  "Risk Score: "+lastReport.score+"/10",
+  "Risk Level: "+lastReport.level,
+  "Detected Warnings:",
+  ...(lastReport.warnings.length
+    ?lastReport.warnings.map((w,i)=>(i+1)+". "+w)
+    :["No listed warning patterns detected."]),
+  "",
+  "NOTICE: Preliminary rule-based analysis only. This is not a verified security verdict."
+ ].join("\n");
+}
+
+async function copyReport(){
+ const content=getReportText();
+ if(!content){
+  alert("Please scan something first.");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(content);
+  alert("Security report copied successfully.");
+ }catch(error){
+  alert("Copy unavailable. Please use Download Report.");
+ }
+}
+
+function downloadReport(){
+ const content=getReportText();
+ if(!content){
+  alert("Please scan something first.");
+  return;
+ }
+
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const link=document.createElement("a");
+ const objectURL=URL.createObjectURL(blob);
+
+ link.href=objectURL;
+ link.download="Nexa-Setu-Security-Report.txt";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ URL.revokeObjectURL(objectURL);
+}
+
+function clearHistory(){
+ if(!confirm("Clear all scan history?"))return;
+ historyItems=[];
+ renderHistory();
+}
+
+$("aiConsent").addEventListener("change",function(){
+ $("aiButton").disabled=!this.checked;
+});
+
+async function runAIAnalysis(){
+ if(!$("aiConsent").checked){
+  alert("Please provide consent first.");
+  return;
+ }
+
+ if(isAIWorking)return;
+
+ isAIWorking=true;
+ $("aiButton").disabled=true;
+ $("aiResult").textContent=
+  "Cloud AI endpoint is not configured yet. Local security analysis remains available.";
+
+ isAIWorking=false;
+ $("aiButton").disabled=false;
+}
+</script>
+
+</body>
+</html>
+
