@@ -5,524 +5,564 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
-<meta name="description" content="Nexa Setu Anti-AI — AI-assisted digital security awareness and scam risk analysis.">
-<title>NEXA SETU ANTI-AI | Digital Security Intelligence</title>
-<link rel="icon" type="image/png" href="nexa-setu-logo.png">
+<meta name="description" content="Nexa Setu Anti-AI - Digital Security Intelligence and Suspicious Message Analysis">
+<title>NEXA SETU ANTI-AI | AI Security Director</title>
 
 <style>
 *{box-sizing:border-box}
 :root{
---bg:#050b18;
---panel:#0b1930;
---panel2:#10223d;
---blue:#168cff;
---cyan:#36ddff;
---green:#42e6a2;
---yellow:#ffc65b;
---red:#ff6379;
---text:#f3f8ff;
---muted:#91a8c4;
---border:#1b385b;
+ --bg:#050b18;
+ --panel:#0b1930;
+ --panel2:#10223d;
+ --blue:#168cff;
+ --cyan:#36ddff;
+ --green:#42e6a2;
+ --yellow:#ffc65b;
+ --red:#ff6379;
+ --text:#f3f8ff;
+ --muted:#91a8c4;
+ --border:#1b385b;
 }
+html{scroll-behavior:smooth}
 body{
-margin:0;
-background:radial-gradient(ellipse at 50% 0%,#102d50 0%,var(--bg) 65%);
-color:var(--text);
-font-family:Arial,Helvetica,sans-serif;
-line-height:1.6;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ background-image:radial-gradient(ellipse at 50% 0%,#12345b 0%,#050b18 65%);
 }
-button,textarea,input,select{font:inherit}
-button{cursor:pointer}
 header{
-max-width:1200px;margin:auto;padding:17px 20px;
-display:flex;align-items:center;justify-content:space-between;
-gap:15px;border-bottom:1px solid var(--border);
+ padding:22px 15px 25px;text-align:center;
+ border-bottom:1px solid var(--border);
+ background:linear-gradient(140deg,#102b4c,#07101d);
+ position:relative;overflow:hidden;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{
-width:54px;height:54px;object-fit:contain;
+header:after{
+ content:"";position:absolute;bottom:0;left:15%;width:70%;
+ height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);
 }
-.brand-name{font-size:22px;font-weight:900;letter-spacing:1px}
-.brand-tricolour .nexa{color:#FF9933}
-.brand-tricolour .setu{color:#fff}
+.logo{
+ font-size:29px;font-weight:900;letter-spacing:2px;
+ display:flex;justify-content:center;flex-wrap:wrap;
+}
+.brand-nexa{color:#FF9933}
+.brand-setu{color:#fff}
 .brand-anti{color:#138808}
-.tagline{font-size:10px;letter-spacing:2px;color:var(--muted)}
-.system-pill{
-border:1px solid #24634f;color:var(--green);
-padding:7px 12px;border-radius:30px;font-size:10px;
-letter-spacing:1px;white-space:nowrap;
+.tagline{font-size:11px;letter-spacing:2.5px;color:#8edcff;margin-top:9px}
+main{max-width:1000px;margin:auto;padding:18px 15px}
+.panel{
+ background:linear-gradient(145deg,#10243d,#091629);
+ border:1px solid var(--border);
+ border-radius:17px;padding:20px;margin-bottom:17px;
+ box-shadow:0 10px 35px #0005;
 }
-main{max-width:1100px;margin:auto;padding:20px 16px 45px}
-.hero{text-align:center;padding:25px 10px 15px}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:3px}
-h1{font-size:clamp(27px,5vw,43px);margin:10px 0}
-.hero p{max-width:650px;margin:8px auto;color:var(--muted);font-size:14px}
-.director{padding:18px 0 25px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:bold}
+h1{font-size:27px;margin:12px 0 5px}
+h2{font-size:20px;margin:10px 0}
+h3{font-size:16px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.director{text-align:center;padding:27px 15px}
 .core{
-width:145px;height:145px;margin:10px auto 18px;
-border-radius:50%;position:relative;display:flex;
-align-items:center;justify-content:center;
-background:radial-gradient(circle,#174b80,#0b2443 58%,#071426 75%);
-border:2px solid var(--cyan);
-box-shadow:0 0 24px #168cff88,0 0 65px #168cff44,inset 0 0 25px #168cff66;
-animation:pulse 3s infinite;
+ width:175px;height:175px;margin:18px auto 23px;
+ border-radius:50%;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#174b80 0%,#0b2443 50%,#071426 72%);
+ border:2px solid #43cfff;
+ box-shadow:0 0 20px #168cff99,0 0 60px #168cff55,inset 0 0 30px #168cff66;
+ animation:pulse 3s infinite;
 }
 .core:before,.core:after{
-content:"";position:absolute;border:1px solid #43cfff99;
-border-radius:50%;inset:-12px;
-animation:rotate 8s linear infinite;
+ content:"";position:absolute;border:1px solid #43cfff88;
+ border-radius:50%;inset:-12px;
+ animation:rotate 8s linear infinite;
 }
-.core:after{inset:-22px;border-style:dashed;animation-direction:reverse;animation-duration:14s}
-.core img{width:83px;height:83px;object-fit:contain;position:relative;z-index:2}
-.director-name{font-weight:bold;color:var(--cyan);letter-spacing:2px}
-.director-status{font-size:10px;color:var(--green);letter-spacing:2px;margin-top:5px}
-@keyframes pulse{50%{box-shadow:0 0 38px #168cffbb,0 0 85px #168cff66}}
+.core:after{
+ inset:-22px;border-style:dashed;
+ animation-direction:reverse;animation-duration:14s
+}
+.core img{
+ width:105px;height:105px;object-fit:contain;
+ border-radius:50%;position:relative;z-index:2;
+ filter:drop-shadow(0 0 12px #36ddff88);
+}
+.logo-fallback{font-size:65px;color:var(--cyan);display:none}
+@keyframes pulse{
+ 50%{box-shadow:0 0 35px #168cffcc,0 0 85px #168cff66,inset 0 0 40px #168cff99}
+}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.stats{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:11px;margin:15px 0 20px;
+.director-name{font-size:22px;font-weight:bold;color:#69d9ff;letter-spacing:1px}
+.status{
+ display:inline-block;margin-top:12px;padding:8px 14px;
+ border-radius:30px;background:#103c38;color:#65f0b4;
+ border:1px solid #247f69;font-size:11px;letter-spacing:1px;
 }
-.stat,.panel{
-background:linear-gradient(145deg,var(--panel2),var(--panel));
-border:1px solid var(--border);border-radius:15px;
-box-shadow:0 10px 30px #0003;
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{
+ background:#0a192b;border:1px solid #294766;
+ padding:15px 8px;border-radius:12px;text-align:center;
 }
-.stat{padding:15px 10px;text-align:center}
-.stat small{font-size:10px;color:var(--muted);letter-spacing:1px}
-.stat strong{display:block;font-size:23px;color:var(--cyan);margin-top:5px}
-.panel{padding:19px;margin:15px 0}
-.panel h2{font-size:19px;margin:0 0 8px}
-.muted{color:var(--muted);font-size:13px}
-.tabs{display:flex;gap:8px;margin:15px 0}
+.metric strong{display:block;font-size:22px;color:#65d9ff;margin:8px 0}
+.metric small{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
 .tab{
-flex:1;background:#0a1729;border:1px solid var(--border);
-color:var(--muted);padding:12px;border-radius:10px;font-weight:bold;
+ flex:1;min-width:120px;padding:12px 8px;
+ background:#09182a;color:var(--muted);
+ border:1px solid #294766;border-radius:9px;
+ font-size:13px;font-weight:bold;cursor:pointer;
 }
-.tab.active{background:#12365a;border-color:var(--cyan);color:#fff}
-textarea,input,select{
-width:100%;background:#061323;color:#fff;
-border:1px solid #365777;border-radius:10px;
-padding:13px;outline:none;
+.tab.active{background:#103b60;color:white;border-color:var(--cyan)}
+textarea{
+ width:100%;min-height:150px;margin:12px 0;
+ background:#061323;color:white;border:1px solid #365777;
+ border-radius:11px;padding:15px;font-size:15px;resize:vertical;
+ font-family:Arial,sans-serif;
 }
-textarea{min-height:145px;resize:vertical;margin:12px 0}
-input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #168cff22}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}
-.controls label,.small{font-size:12px;color:var(--muted)}
-.primary,.secondary{
-border:0;border-radius:10px;padding:13px 18px;
-font-weight:bold;color:white;
+textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #168cff22}
+button{
+ padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#0879df,#13b8ef);
+ color:white;font-weight:bold;font-size:14px;letter-spacing:.5px;
+ cursor:pointer;box-shadow:0 5px 22px #168cff44;
 }
-.primary{background:linear-gradient(90deg,#0879df,#13b8ef);box-shadow:0 5px 20px #168cff44}
-.secondary{background:#172c45;border:1px solid #34516f}
-button:disabled{opacity:.5;cursor:not-allowed}
-.full{width:100%}
-.hidden{display:none!important}
-.progress-wrap{height:5px;background:#142b45;border-radius:9px;overflow:hidden;margin-top:14px}
-.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
-.activity{font-size:11px;color:var(--cyan);margin-top:8px;min-height:18px}
-.result{display:none}
-.result.show{display:block}
-.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.risk{font-size:16px;font-weight:900;padding:7px 14px;border-radius:9px}
-.risk.low{color:var(--green);background:#123e31;border:1px solid var(--green)}
-.risk.medium{color:var(--yellow);background:#493719;border:1px solid var(--yellow)}
-.risk.high{color:var(--red);background:#481d29;border:1px solid var(--red)}
-.score{font-size:13px;color:var(--cyan);margin-top:8px}
-.report{margin-top:17px;padding-top:13px;border-top:1px solid var(--border)}
-.report h3,.ai-heading{font-size:12px;color:var(--cyan);letter-spacing:1px}
-.report p,.report li{font-size:13px;color:#d7e4f4;overflow-wrap:anywhere}
-.report ul{padding-left:20px}
-.ai-box{
-margin-top:17px;padding:15px;border-radius:12px;
-border:1px solid #24577a;background:#091c30;
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.55;cursor:not-allowed;filter:none}
+.primary{width:100%;font-size:15px;padding:16px}
+.secondary{
+ background:#102944;border:1px solid #315477;
+ box-shadow:none;color:#d7ecff;
 }
-.ai-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#dceafa}
-.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.action-row button{flex:1;min-width:120px}
-.history-item{
-padding:13px;margin-top:10px;border-radius:10px;
-border:1px solid #25425f;background:#09192c;
+.danger{
+ background:#3a1923;border:1px solid #793348;
+ box-shadow:none;color:#ff9aab;
 }
-.history-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.history-date{font-size:11px;color:var(--muted)}
-.history-item p{font-size:12px;color:var(--muted)}
-.history-actions{display:flex;gap:8px}
-.history-actions button{padding:7px 12px;font-size:11px}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.button-row button{flex:1;min-width:130px}
+.result{
+ display:none;margin-top:18px;padding:18px;
+ background:#061323;border:1px solid #315477;border-radius:12px;
+}
+.risk{font-size:25px;font-weight:bold;margin:12px 0}
+.risk.low{color:#45e0a0}
+.risk.medium{color:#ffc45c}
+.risk.high{color:#ff6677}
+.score{color:#69d9ff;font-weight:bold}
+ul{padding-left:22px;line-height:1.8}
+.report{
+ margin-top:18px;padding:15px;border-radius:11px;
+ border:1px solid #315477;background:#0d2036;overflow-wrap:anywhere;
+}
+.report h3{color:var(--cyan)}
+.report p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .feature{
-padding:15px;border:1px solid var(--border);
-border-radius:12px;background:#09192c;
+ padding:16px 10px;text-align:center;
+ background:#0a192b;border:1px solid #294766;border-radius:11px;
 }
-.feature h3{font-size:14px;color:var(--cyan);margin:0 0 6px}
-.feature p{font-size:12px;color:var(--muted);margin:0}
+.feature b{display:block;color:#61d8ff;font-size:13px;margin-top:8px}
+.feature small{font-size:10px;color:var(--muted);line-height:1.5}
+.lesson{
+ padding:13px;margin-top:10px;background:#0a192b;
+ border:1px solid #294766;border-radius:10px;
+}
+.lesson b{color:#65d9ff}
 .notice{
-padding:14px;border:1px solid #735b2a;
-background:#241e12;color:#e8d8b4;
-border-radius:10px;font-size:12px;margin-top:18px;
+ border-left:3px solid #ffb34c;padding:12px;
+ background:#211c16;border-radius:5px;
 }
-footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
-@media(max-width:650px){
-header{padding:13px 12px}
-.brand-name{font-size:17px}
-.brand-logo{width:43px;height:43px}
-.system-pill{font-size:9px;padding:6px 8px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.feature-grid{grid-template-columns:1fr}
-.panel{padding:15px}
-.tabs{gap:5px}
-.tab{font-size:12px;padding:10px 5px}
-.controls .primary{width:100%}
+.history-item{
+ padding:12px;margin-top:9px;background:#0a192b;
+ border:1px solid #294766;border-radius:9px;
+ font-size:13px;line-height:1.7;
+}
+.history-item strong{color:var(--cyan)}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.ai-box{
+ margin-top:17px;padding:15px;border:1px solid #315477;
+ border-radius:11px;background:#0b1b30;
+}
+.ai-box h3{color:var(--cyan)}
+.ai-box h4{color:#8edcff;margin-bottom:5px}
+.ai-box p,.ai-box li{font-size:13px;line-height:1.7}
+.consent{
+ display:flex;gap:10px;align-items:flex-start;
+ padding:13px;margin-top:13px;border:1px solid #315477;
+ border-radius:10px;background:#0a192b;
+ font-size:12px;line-height:1.6;color:var(--muted);
+}
+.consent input{margin-top:3px;accent-color:#168cff}
+footer{text-align:center;padding:25px 12px;color:#8299b4;font-size:12px;line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .metric{padding:12px 4px}
+ .metric strong{font-size:18px}
+ .core{width:150px;height:150px}
+ .core img{width:90px;height:90px}
+ h1{font-size:24px}
+ .panel{padding:16px}
+ .feature-row{grid-template-columns:repeat(2,1fr)}
+ .logo{font-size:25px}
+ .tagline{font-size:9px;letter-spacing:1.5px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="brand">
-<img class="brand-logo" src="nexa-setu-logo.png" alt="Nexa Setu Logo">
-<div>
-<div class="brand-name">
-<span class="brand-tricolour"><span class="nexa">NEXA</span><span class="setu"> SETU</span></span>
-<span class="brand-anti"> ANTI-AI</span>
-</div>
-<div class="tagline">SMART DIGITAL SECURITY</div>
-</div>
-</div>
-<div class="system-pill" id="systemStatus">● SYSTEM READY</div>
+ <div class="logo">
+  <span class="brand-nexa">NEXA</span>&nbsp;
+  <span class="brand-setu">SETU</span>&nbsp;
+  <span class="brand-anti">ANTI-AI</span>
+ </div>
+ <div class="tagline">DIGITAL SECURITY INTELLIGENCE • INDIA</div>
 </header>
 
 <main>
-<section class="hero">
-<div class="eyebrow">NEXT GENERATION DIGITAL SECURITY</div>
-<h1>Protect Your <span style="color:var(--cyan)">Digital World</span></h1>
-<p>Analyze suspicious messages and links. Recognize common fraud warning signs and make safer digital decisions.</p>
-</section>
 
-<section class="director">
-<div class="core">
-<img src="nexa-setu-logo.png" alt="Nexa Setu AI Director">
-</div>
-<div class="director-name">NEXA AI DIRECTOR</div>
-<div class="director-status" id="directorStatus">● SECURITY INTELLIGENCE ONLINE</div>
-</section>
-
-<section class="stats">
-<div class="stat"><small>TOTAL SCANS</small><strong id="totalScans">0</strong></div>
-<div class="stat"><small>HIGH RISK</small><strong id="highScans">0</strong></div>
-<div class="stat"><small>MEDIUM RISK</small><strong id="mediumScans">0</strong></div>
-<div class="stat"><small>LAST RESULT</small><strong id="lastRisk">--</strong></div>
+<section class="panel director">
+ <div class="eyebrow">NEXA SETU INTELLIGENCE SYSTEM</div>
+ <div class="core">
+  <img src="nexa-setu-logo.png" alt="Nexa Setu Logo"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <div class="logo-fallback">✧</div>
+ </div>
+ <div class="director-name">AI SECURITY DIRECTOR</div>
+ <div class="muted">Your Digital Security Command Center</div>
+ <div class="status" id="systemStatus">● SECURITY SYSTEM READY</div>
+ <h1>Intelligence. Protection. Trust.</h1>
+ <p class="muted">
+  A smarter approach to identifying suspicious digital messages,
+  unusual links and potential online threats.
+ </p>
 </section>
 
 <section class="panel">
-<h2>Security Intelligence Scanner</h2>
-<p class="muted">Choose a scanner and submit suspicious content for analysis.</p>
-<div class="tabs">
-<button class="tab active" id="messageTab" type="button">Message Scanner</button>
-<button class="tab" id="urlTab" type="button">URL Analyzer</button>
-</div>
-
-<div id="messageArea">
-<label class="small" for="languageSelect">REPORT LANGUAGE</label>
-<select id="languageSelect">
-<option value="en">English</option>
-<option value="hi">हिन्दी</option>
-</select>
-<textarea id="messageInput" maxlength="12000" placeholder="Paste suspicious SMS, WhatsApp message or email here..."></textarea>
-<div class="controls">
-<span class="small">Do not enter real OTPs, passwords or bank details.</span>
-<button class="primary" id="scanMessageButton" type="button">✦ SCAN MESSAGE</button>
-</div>
-</div>
-
-<div id="urlArea" class="hidden">
-<label class="small" for="urlInput">WEBSITE OR LINK</label>
-<input id="urlInput" type="text" maxlength="2000" placeholder="https://example.com">
-<p class="small">Enter the complete link. Do not open suspicious links to test them.</p>
-<div class="controls">
-<span class="small">URL checks are preliminary indicators only.</span>
-<button class="primary" id="scanUrlButton" type="button">⌁ ANALYZE URL</button>
-</div>
-</div>
-
-<div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
-<div class="activity" id="activityText">Ready for security analysis.</div>
-</section>
-
-<section class="panel result" id="resultPanel">
-<div class="result-top">
-<h2>Security Analysis Report</h2>
-<div class="risk" id="riskBadge">--</div>
-</div>
-<div class="score" id="riskScore">Risk Score: --</div>
-
-<div class="report">
-<h3>ANALYSIS SUMMARY</h3>
-<p id="summaryText"></p>
-</div>
-<div class="report">
-<h3>WARNING SIGNS</h3>
-<ul id="warningList"></ul>
-</div>
-<div class="report">
-<h3>RECOMMENDED ACTION</h3>
-<p id="adviceText"></p>
-</div>
-<div class="ai-box">
-<div class="ai-heading">✦ AI SECURITY ANALYSIS</div>
-<p class="ai-text" id="aiResult">AI analysis will appear here.</p>
-</div>
-<div class="report">
-<h3>TECHNICAL DETAILS</h3>
-<p id="technicalDetails"></p>
-</div>
-<div class="action-row">
-<button class="secondary" id="copyReportButton" type="button">COPY REPORT</button>
-<button class="secondary" id="downloadReportButton" type="button">DOWNLOAD REPORT</button>
-</div>
+ <div class="eyebrow">COMMAND CENTER / OVERVIEW</div>
+ <h2>Security Dashboard</h2>
+ <div class="grid">
+  <div class="metric">
+   <div>🛡️</div><strong id="dashStatus">READY</strong>
+   <small>SCANNER STATUS</small>
+  </div>
+  <div class="metric">
+   <div>🔍</div><strong id="scanCount">0</strong>
+   <small>SESSION SCANS</small>
+  </div>
+  <div class="metric">
+   <div>⚡</div><strong id="threatLevel">--</strong>
+   <small>LAST RISK LEVEL</small>
+  </div>
+ </div>
+ <p class="muted">Dashboard figures reflect this browser session only.</p>
 </section>
 
 <section class="panel">
-<div class="result-top">
-<h2>Scan History</h2>
-<button class="secondary" id="clearHistoryButton" type="button">CLEAR HISTORY</button>
-</div>
-<div id="historyList"><p class="muted">No scan history yet.</p></div>
+ <div class="eyebrow">INTELLIGENCE MODULE / 01</div>
+ <h2>🛡️ Threat Detection Scanner</h2>
+ <p class="muted">Analyze suspicious SMS, WhatsApp messages, emails or website links.</p>
+
+ <div class="tabs">
+  <button class="tab active" id="messageTab" onclick="setMode('message')">💬 Message Scanner</button>
+  <button class="tab" id="urlTab" onclick="setMode('url')">🔗 URL Analyzer</button>
+ </div>
+
+ <div id="inputDescription" class="muted">
+  Paste a suspicious message or email below.
+ </div>
+
+ <textarea id="scanInput" placeholder="Paste suspicious SMS, WhatsApp message or email here..."></textarea>
+
+ <button class="primary" id="scanButton" onclick="scanContent()">⚡ START SECURITY SCAN</button>
+
+ <div class="result" id="result">
+  <div class="eyebrow">LOCAL ANALYSIS COMPLETE</div>
+  <h2>Security Analysis Report</h2>
+  <div class="risk" id="risk"></div>
+  <div class="score" id="score"></div>
+  <p id="summary" class="muted"></p>
+
+  <h3>Detected Warning Signs</h3>
+  <ul id="warnings"></ul>
+  <p class="muted" id="advice"></p>
+
+  <div class="report" id="reportDetails"></div>
+
+  <div class="ai-box">
+   <div class="eyebrow">OPTIONAL CLOUD ANALYSIS</div>
+   <h3>🤖 AI Security Analysis</h3>
+   <p class="muted">
+    Your content is not sent to the AI server automatically.
+    Select the consent box and press the button below if you want
+    Cloudflare AI analysis.
+   </p>
+   <label class="consent">
+    <input type="checkbox" id="aiConsent">
+    <span>I agree to send the entered content to the Nexa Setu AI analysis server for additional analysis. I will not send passwords, OTPs or sensitive banking information.</span>
+   </label>
+   <button class="primary" id="aiButton" onclick="runAIAnalysis()" disabled>
+    🤖 ANALYZE WITH AI
+   </button>
+   <div id="aiResult" class="muted" style="margin-top:15px"></div>
+  </div>
+
+  <div class="button-row">
+   <button class="secondary" onclick="copyReport()">📋 COPY REPORT</button>
+   <button class="secondary" onclick="downloadReport()">⬇ DOWNLOAD REPORT</button>
+  </div>
+ </div>
 </section>
 
 <section class="panel">
-<h2>Security Capabilities</h2>
-<div class="feature-grid">
-<div class="feature"><h3>Message Analysis</h3><p>Checks suspicious wording, pressure tactics and common scam patterns.</p></div>
-<div class="feature"><h3>URL Risk Indicators</h3><p>Checks basic link structure and suspicious URL characteristics.</p></div>
-<div class="feature"><h3>AI Assistance</h3><p>Requests additional analysis from the connected AI service when available.</p></div>
-</div>
+ <div class="eyebrow">INTELLIGENCE MODULE / 02</div>
+ <h2>Advanced Security Capabilities</h2>
+ <div class="feature-row">
+  <div class="feature">🛡️<b>Scam Detection</b><small>Suspicious language patterns</small></div>
+  <div class="feature">🔗<b>Link Analysis</b><small>Basic URL risk indicators</small></div>
+  <div class="feature">📋<b>Security Reports</b><small>Readable scan summaries</small></div>
+  <div class="feature">🌐<b>Domain Inspection</b><small>Basic domain characteristics</small></div>
+  <div class="feature">🤖<b>AI Assistance</b><small>Optional cloud analysis</small></div>
+  <div class="feature">🔒<b>Privacy First</b><small>No automatic content upload</small></div>
+ </div>
 </section>
 
 <section class="panel">
-<h2>Our Mission</h2>
-<p class="muted">Nexa Setu Anti-AI aims to improve digital awareness and help people recognize common online fraud patterns.</p>
+ <div class="eyebrow">INTELLIGENCE MODULE / 03</div>
+ <h2>📚 Cybersecurity Learning Center</h2>
+ <div class="lesson"><b>01. Never Share OTPs</b><p class="muted">Banks and legitimate support teams should never ask you to disclose your OTP, PIN or password.</p></div>
+ <div class="lesson"><b>02. Verify Before You Click</b><p class="muted">Check the exact domain name before opening links. A familiar logo does not prove a website is genuine.</p></div>
+ <div class="lesson"><b>03. Beware of Unexpected Rewards</b><p class="muted">Unexpected lottery wins, prizes and free gifts can be used to trick people into paying fees or sharing details.</p></div>
+ <div class="lesson"><b>04. Avoid Unknown Remote Access Apps</b><p class="muted">Do not install remote-access applications or share your screen because an unknown caller asks you to.</p></div>
+ <div class="lesson"><b>05. Verify Through Official Channels</b><p class="muted">Contact banks, companies and government services through their official apps, websites or published phone numbers.</p></div>
 </section>
 
-<div class="notice">
-<strong>Transparency & Safety Notice:</strong> This website provides preliminary rule-based checks and optional AI-assisted analysis. It is not a certified antivirus, malware scanner, live threat-intelligence service or guarantee that a website or message is safe. Never share OTPs, passwords, PINs or banking information. Verify important requests independently.
-</div>
+<section class="panel">
+ <div class="eyebrow">SCAN ACTIVITY</div>
+ <h2>📋 Recent Scan History</h2>
+ <p class="muted">Only scan date, scan type and risk summary are kept temporarily in this page session. Scanned message contents are not saved in history.</p>
+ <div id="historyList"><div class="empty">No scans yet. Your scan activity will appear here.</div></div>
+ <div class="button-row">
+  <button class="danger" onclick="clearHistory()">CLEAR HISTORY</button>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="eyebrow">OUR MISSION</div>
+ <h2>🌐 Digital Safety for Everyone</h2>
+ <p class="muted">
+  NEXA SETU ANTI-AI aims to make digital security easier to
+  understand and accessible to everyone. Our vision is to develop
+  useful tools that help people make safer decisions in the digital world.
+ </p>
+</section>
+
+<section class="panel">
+ <div class="eyebrow">TRANSPARENCY & TRUST</div>
+ <h2>⚠️ Important Security Notice</h2>
+ <div class="notice">
+  <p class="muted">
+   This scanner uses preliminary rule-based checks and optional AI-assisted
+   analysis. It does not verify websites, detect malware, access live threat
+   intelligence or confirm whether a message is genuine. A low-risk result
+   does not guarantee safety. AI results may also be inaccurate.
+   Never share OTPs, passwords, PINs or banking details.
+  </p>
+ </div>
+</section>
+
 </main>
 
 <footer>
-<strong>NEXA SETU ANTI-AI</strong><br>
-Digital Awareness • Smart Security • Safer Internet<br>
-© 2026 Nexa Setu
+ <b>NEXA SETU ANTI-AI</b><br>
+ AI Security Command Center<br>
+ Intelligence • Protection • Digital Trust<br>
+ © 2026 NEXA SETU
 </footer>
 
 <script>
 "use strict";
 
-const API_URL="https://nexa-setu-anti-ai.bestdecorsurat.workers.dev/api/analyze";
+let totalScans=0;
+let currentMode="message";
+let lastReport=null;
+let historyItems=[];
+let isScanning=false;
+let isAIWorking=false;
+
 const $=id=>document.getElementById(id);
 
-let history=[];
-let totalScans=0;
-let busy=false;
-let activeReport=null;
-let activeScanId=0;
-let currentMode="message";
+function setMode(mode){
+ currentMode=mode;
+ $("messageTab").classList.toggle("active",mode==="message");
+ $("urlTab").classList.toggle("active",mode==="url");
 
-const translations={
-en:{
-ready:"● SYSTEM READY",
-scanning:"● ANALYZING",
-complete:"● ANALYSIS COMPLETE",
-loading:"AI analysis in progress...",
-unavailable:"AI analysis is currently unavailable. The preliminary report is shown above.",
-required:"Please enter content to scan.",
-low:"LOW RISK",medium:"MEDIUM RISK",high:"HIGH RISK",
-summary:"The submitted content was checked for common fraud warning signs.",
-safe:"No major warning signs were detected by the basic checks. This does not guarantee safety.",
-advice:"Do not share OTPs, passwords or banking details. Verify unexpected requests through official channels.",
-scan:"✦ SCAN MESSAGE"
-},
-hi:{
-ready:"● सिस्टम तैयार है",
-scanning:"● जाँच जारी है",
-complete:"● जाँच पूरी हुई",
-loading:"AI विश्लेषण जारी है...",
-unavailable:"फिलहाल AI विश्लेषण उपलब्ध नहीं है। शुरुआती रिपोर्ट ऊपर दी गई है।",
-required:"कृपया जाँच के लिए सामग्री दर्ज करें।",
-low:"कम जोखिम",medium:"मध्यम जोखिम",high:"अधिक जोखिम",
-summary:"दी गई सामग्री की सामान्य ऑनलाइन धोखाधड़ी के संकेतों के लिए जाँच की गई है।",
-safe:"बेसिक जाँच में कोई बड़ा चेतावनी संकेत नहीं मिला। यह सुरक्षा की गारंटी नहीं है।",
-advice:"OTP, पासवर्ड या बैंकिंग जानकारी साझा न करें। अनजान अनुरोधों की आधिकारिक माध्यम से पुष्टि करें।",
-scan:"✦ संदेश स्कैन करें"
-}
-};
+ $("inputDescription").textContent=mode==="message"
+  ?"Paste a suspicious SMS, WhatsApp message or email below."
+  :"Paste a website URL or domain below for basic URL analysis.";
 
-function lang(){return $("languageSelect").value}
-function tr(){return translations[lang()]}
+ $("scanInput").placeholder=mode==="message"
+  ?"Paste suspicious SMS, WhatsApp message or email here..."
+  :"Example: https://example.com";
 
-function safeStorageGet(key,fallback){
-try{
-const value=localStorage.getItem(key);
-return value===null?fallback:value;
-}catch(e){return fallback}
-}
-function safeStorageSet(key,value){
-try{localStorage.setItem(key,value)}catch(e){}
+ $("result").style.display="none";
+ lastReport=null;
 }
 
-function loadData(){
-try{
-const saved=JSON.parse(safeStorageGet("nexaScanHistory","[]"));
-history=Array.isArray(saved)?saved:[];
-}catch(e){history=[]}
-totalScans=Number(safeStorageGet("nexaTotalScans","0"))||0;
-updateStats();
-renderHistory();
+const patterns=[
+ {words:["urgent","immediately","act now","account blocked","account suspended","तुरंत","जल्दी करें","खाता बंद","खाता ब्लॉक","તાત્કાલિક","તરત જ","ખાતું બંધ","ખાતું બ્લોક"],points:2,label:"Urgent or threatening language"},
+ {words:["otp","password","pin number","cvv","bank details","ओटीपी","पासवर्ड","पिन नंबर","बैंक की जानकारी","ઓટીપી","પાસવર્ડ","પિન નંબર","બેંકની વિગતો"],points:3,label:"Request for sensitive information"},
+ {words:["claim your prize","you have won","free gift","lottery winner","इनाम जीता","लॉटरी","मुफ्त उपहार","आप जीत गए","ઇનામ જીત્યું","લોટરી","મફત ભેટ"],points:2,label:"Unexpected prize or reward claim"},
+ {words:["send money","pay now","transfer money","processing fee","पैसे भेजें","अभी भुगतान करें","रकम ट्रांसफर","प्रोसेसिंग फीस","પૈસા મોકલો","હમણાં ચૂકવો","ટ્રાન્સફર કરો","પ્રોસેસિંગ ફી"],points:2,label:"Request for payment"},
+ {words:["verify your account","click here","update your account","खाता सत्यापित करें","यहाँ क्लिक करें","अकाउंट अपडेट करें","તમારું ખાતું ચકાસો","અહીં ક્લિક કરો","ખાતું અપડેટ કરો"],points:2,label:"Suspicious account verification"},
+ {words:["remote access","install this app","screen sharing","रिमोट एक्सेस","ऐप इंस्टॉल करें","स्क्रीन शेयरिंग","રિમોટ એક્સેસ","આ એપ ઇન્સ્ટોલ કરો","સ્ક્રીન શેરિંગ"],points:2,label:"Possible remote access request"}
+];
+
+function inspectURL(raw){
+ let score=0;
+ let warnings=[];
+ let parsed;
+
+ try{
+  let value=raw.trim();
+  if(value.startsWith("www.")) value="https://"+value;
+  if(!/^https?:\/\//i.test(value)) value="https://"+value;
+  parsed=new URL(value);
+
+  const host=parsed.hostname.toLowerCase();
+
+  if(parsed.protocol!=="https:"){
+   score++;
+   warnings.push("Website does not use HTTPS");
+  }
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
+   score+=2;
+   warnings.push("Link uses a numeric IP address");
+  }
+  if(host.includes("xn--")){
+   score+=2;
+   warnings.push("Domain uses encoded international characters");
+  }
+  if(host.split(".").length>4){
+   score++;
+   warnings.push("Domain has unusually complex subdomains");
+  }
+  if(host.length>40){
+   score++;
+   warnings.push("Unusually long domain name");
+  }
+  if(parsed.username||parsed.password){
+   score+=2;
+   warnings.push("Link contains embedded login information");
+  }
+  if(parsed.port && parsed.port!=="80" && parsed.port!=="443"){
+   score++;
+   warnings.push("Link uses a non-standard port");
+  }
+  if(parsed.href.length>180){
+   score++;
+   warnings.push("Unusually long URL");
+  }
+ }catch(error){
+  score+=2;
+  warnings.push("Link could not be parsed correctly");
+ }
+
+ return {score,warnings};
 }
 
-function saveData(){
-safeStorageSet("nexaScanHistory",JSON.stringify(history.slice(0,50)));
-safeStorageSet("nexaTotalScans",String(totalScans));
+function getLevel(score){
+ if(score>=5)return {level:"HIGH RISK",riskClass:"high"};
+ if(score>=2)return {level:"MEDIUM RISK",riskClass:"medium"};
+ return {level:"LOW RISK",riskClass:"low"};
 }
 
-function updateStats(){
-$("totalScans").textContent=totalScans;
-$("highScans").textContent=history.filter(x=>x.risk==="HIGH").length;
-$("mediumScans").textContent=history.filter(x=>x.risk==="MEDIUM").length;
-$("lastRisk").textContent=history.length?history[0].risk:"--";
-}
+function scanContent(){
+ if(isScanning)return;
 
-function setBusy(state,message){
-busy=state;
-$("scanMessageButton").disabled=state;
-$("scanUrlButton").disabled=state;
-$("systemStatus").textContent=state?tr().scanning:tr().ready;
-$("directorStatus").textContent=state?"● ANALYZING SECURITY DATA":"● SECURITY INTELLIGENCE ONLINE";
-$("progressBar").style.width=state?"65%":"0%";
-$("activityText").textContent=message||"";
-}
+ const input=$("scanInput").value.trim();
 
-function unique(items){return [...new Set(items)]}
+ if(!input){
+  alert("Please enter a message or link first.");
+  return;
+ }
 
-function analyzeMessage(message){
-const text=message.toLowerCase();
-let score=0;
-const warnings=[];
+ isScanning=true;
+ $("scanButton").disabled=true;
+ $("scanButton").textContent="ANALYZING...";
+ $("systemStatus").textContent="● LOCAL ANALYSIS RUNNING";
 
-function check(pattern,points,label){
-if(pattern.test(text)){score+=points;warnings.push(label)}
-}
+ try{
+  let score=0;
+  let found=[];
+  let urlCount=0;
 
-check(/\b(urgent|immediately|right now|within \d+ hours|act now|limited time|final warning)\b/i,2,"Urgent or pressuring language");
-check(/\b(otp|one.time.password|password|pin|cvv|verification code)\b/i,3,"Request for sensitive authentication information");
-check(/\b(bank details|account number|card number|upi pin|banking details)\b/i,3,"Request for sensitive financial information");
-check(/\b(lottery|lucky draw|won|winner|prize|reward|congratulations)\b/i,2,"Unexpected prize or reward claim");
-check(/\b(processing fee|claim fee|registration fee|advance payment|pay first|send money)\b/i,3,"Request for upfront payment");
-check(/\b(account blocked|account suspended|verify your account|kyc update)\b/i,2,"Account verification or suspension pressure");
-check(/\b(remote access|install this app|screen sharing|anydesk|teamviewer)\b/i,3,"Request for remote device access");
+  if(currentMode==="message"){
+   const text=input.toLowerCase();
 
-const urls=message.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi)||[];
-urls.forEach(url=>{
-try{
-const parsed=new URL(url.startsWith("http")?url:"https://"+url);
-if(parsed.protocol!=="https:"){score++;warnings.push("Link does not use HTTPS")}
-if(/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname)){
-score+=2;warnings.push("Link uses a numeric IP address");
-}
-if(parsed.hostname.includes("xn--")){
-score+=2;warnings.push("Link contains an internationalized domain name");
-}
-if(parsed.username||parsed.password){
-score+=2;warnings.push("Link contains unusual embedded credentials");
-}
-}catch(e){
-score++;warnings.push("Malformed or unusual link");
-}
-});
+   patterns.forEach(item=>{
+    if(item.words.some(word=>text.includes(word))){
+     score+=item.points;
+     found.push(item.label);
+    }
+   });
 
-score=Math.min(score,10);
-const risk=score>=5?"HIGH":score>=2?"MEDIUM":"LOW";
+   const urls=input.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi)||[];
+   urlCount=urls.length;
 
-return{
-score,risk,warnings:unique(warnings),
-summary:warnings.length?tr().summary:tr().safe,
-advice:score>=5?
-(lang()==="hi"?"पैसे न भेजें। लिंक न खोलें। संबंधित संस्था से अलग आधिकारिक माध्यम से पुष्टि करें।":"Do not send money or open suspicious links. Verify independently through official channels.")
-:tr().advice
-};
-}
+   urls.forEach(url=>{
+    const clean=url.replace(/[),.!?]+$/,"");
+    const check=inspectURL(clean);
+    score+=check.score;
+    found.push(...check.warnings);
+   });
 
-function analyzeURL(value){
-let score=0;
-const warnings=[];
-let parsed;
+  }else{
+   const check=inspectURL(input);
+   score=check.score;
+   found=check.warnings;
+   urlCount=1;
+  }
 
-try{
-let candidate=value.trim();
-if(!/^https?:\/\//i.test(candidate))candidate="https://"+candidate;
-parsed=new URL(candidate);
-if(!["http:","https:"].includes(parsed.protocol)){
-throw new Error("Unsupported protocol");
-}
-if(parsed.protocol!=="https:"){
-score+=1;warnings.push("The link does not use HTTPS");
-}
-if(!parsed.hostname.includes(".")){
-score+=2;warnings.push("The hostname appears unusual");
-}
-if(/^\d{1,3}(\.\d{1,3}){3}$/.test(parsed.hostname)){
-score+=3;warnings.push("The link uses a numeric IP address");
-}
-if(parsed.hostname.includes("xn--")){
-score+=2;warnings.push("The hostname contains an internationalized domain name");
-}
-if(parsed.username||parsed.password){
-score+=3;warnings.push("The URL contains embedded credentials");
-}
-if(parsed.hostname.length>55){
-score+=1;warnings.push("The hostname is unusually long");
-}
-if(parsed.hostname.split(".").length>5){
-score+=1;warnings.push("The hostname has many subdomain levels");
-}
-if(parsed.port && !["80","443"].includes(parsed.port)){
-score+=1;warnings.push("The URL uses a non-standard port");
-}
-if(parsed.href.length>180){
-score+=1;warnings.push("The URL is unusually long");
-}
-}catch(e){
-return{
-score:10,risk:"HIGH",
-warnings:["The URL could not be parsed as a normal web address."],
-summary:"The entered address has an invalid or unsupported format.",
-advice:"Do not open this address. Check the spelling and verify the link through the official website."
-};
-}
+  score=Math.min(score,10);
+  const result=getLevel(score);
 
-score=Math.min(score,10);
-const risk=score>=5?"HIGH":score>=2?"MEDIUM":"LOW";
-return{
-score,risk,warnings:unique(warnings),
-summary:warnings.length?"The URL contains one or more characteristics that deserve caution.":"No major structural warning signs were detected. This does not prove the website is safe.",
-advice:score>=5?"Avoid opening this link. Visit the organization's official website by typing its address yourself.":"Do not enter personal or financial information unless you have independently verified the website."
-};
-}
+  totalScans++;
+  $("scanCount").textContent=totalScans;
+  $("dashStatus").textContent="SCANNED";
+  $("threatLevel").textContent=result.level.replace(" RISK","");
+  $("systemStatus").textContent="● LOCAL ANALYSIS COMPLETE";
 
-function displayReport(report){
-const risk=report.risk.toLowerCase();
-$("resultPanel").classList.add("show");
-$("riskBadge").className="risk "+risk;
-$("riskBadge").textContent=tr()[risk];
-$("riskScore").textContent=(lang()==="hi"?"जोखिम स्कोर: ":"Risk Score: ")+report.score+"/10";
-$("summaryText").textContent=report.summary;
-$("adviceText").textContent=report.advice;
+  $("risk").textContent=result.level;
+  $("risk").className="risk "+result.riskClass;
+  $("score").textContent="PROTOTYPE RISK SCORE: "+score+"/10";
 
-const list=$("warningList");
-list.replaceChildren();
+  $("summary").textContent=
+   "This preliminary result is based on simple text patterns and URL characteristics. It is not a verified security verdict.";
 
-if(report.warnings.length){
-report.warnings.forEach(w=>{
-const li=do
+  $("warnings").innerHTML="";
+  const uniqueWarnings=[...new Set(found)];
+
+  if(uniqueWarnings.length===0){
+   const li=document.createElement("li");
+   li.textContent="No listed warning patterns were detected.";
+   $("warnings").appendChild(li);
+  }else{
+   uniqueWarnings.forEach(item=>{
+    const li=document.createElement("li");
+    li.textContent=item;
+    $("warnings").appendChild(li);
+   });
+  }
+
+  $("advice").textContent=
+   "Safety advice: Do not click suspicious links or share OTPs, passwords or banking details. Verify requests through official channels. A low score does not guarantee safety.";
+
+  const report=$("reportDetails");
+  report.innerHTML="";
+
+  const heading=document.createElement("h3");
+  heading.textContent="📋 SECURITY REPORT";
+  report.appendChild(heading);
+
+  addReportLine(report,"Scan Date & Time",new Date().toLocaleString(
