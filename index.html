@@ -576,7 +576,8 @@ async function scanContent(){
     level:result.level,
     warnings:uniqueWarnings
   };
-
+$("result").style.display="block";
+$("result").scrollIntoView({behavior:"smooth",block:"start"});
   $("aiResult").textContent="🤖 Nexa Setu AI is analyzing your content...";
 runAIAnalysis();
 
