@@ -742,7 +742,11 @@ Never claim a website is verified safe without evidence.
   }
 
   const data=await response.json();
-  const answer=data.analysis;
+
+$("aiResult").textContent=
+ "WORKER RESPONSE: "+JSON.stringify(data);
+
+return;
 
   if(!answer){
    throw new Error("AI returned an empty response");
