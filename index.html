@@ -742,7 +742,8 @@ Never claim a website is verified safe without evidence.
   }
 
   const data=await response.json();
-
+$("aiResult").textContent="WORKER RESPONSE: "+JSON.stringify(data);
+return;
 $("aiResult").textContent=
  "WORKER RESPONSE: "+JSON.stringify(data);
 
