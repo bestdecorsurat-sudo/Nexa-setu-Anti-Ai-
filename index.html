@@ -733,7 +733,7 @@ Never claim a website is verified safe without evidence.
    {
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({prompt})
+    body:JSON.stringify({message:$("scanInput").value})
    }
   );
 
@@ -742,7 +742,7 @@ Never claim a website is verified safe without evidence.
   }
 
   const data=await response.json();
-  const answer=data.reply||data.result;
+  const answer=data.analysis;
 
   if(!answer){
    throw new Error("AI returned an empty response");
