@@ -741,21 +741,45 @@ Never claim a website is verified safe without evidence.
    throw new Error("HTTP "+response.status);
   }
 
-  const data=await response.json();
-$("aiResult").textContent="WORKER RESPONSE: "+JSON.stringify(data);
-return;
+  
+const data=await response.json();
+
+if(!data.ok || !data.analysis){
+ throw new Error("AI analysis is missing");
+}
+
+let analysisText=data.analysis;
+analysisText=analysisText
+ .replace(/^```json\s*/i,"")
+ .replace(/^```\s*/,"")
+ .replace(/\s*```$/,"");
+
+let report;
+
+try{
+ report=JSON.parse(analysisText);
+}catch(error){
+ $("aiResult").textContent=data.analysis;
+ $("aiResult").style.color="#65e6b0";
+ $("systemStatus").textContent="● AI ANALYSIS COMPLETE";
+ return;
+}
+
 $("aiResult").textContent=
- "WORKER RESPONSE: "+JSON.stringify(data);
+ "🛡️ NEXA SETU AI SECURITY REPORT\n\n"+
+ "⚠️ RISK LEVEL: "+report.risk_level+"\n\n"+
+ "🔍 REASONS:\n"+
+ (report.reasons||[]).map(x=>"• "+x).join("\n")+
+ "\n\n🚨 WARNING SIGNS:\n"+
+ (report.warning_signs||[]).map(x=>"• "+x).join("\n")+
+ "\n\n✅ RECOMMENDED ACTION:\n"+
+ (report.recommended_action||"No recommendation available")+
+ "\n\n📊 CONFIDENCE:\n"+
+ (report.confidence_note||"Not available");
 
-return;
+$("aiResult").style.color="#65e6b0";
+$("systemStatus").textContent="● AI ANALYSIS COMPLETE";
 
-  if(!answer){
-   throw new Error("AI returned an empty response");
-  }
-
-  $("aiResult").textContent=answer;
-  $("aiResult").style.color="#65e6b0";
-  $("systemStatus").textContent="● AI ANALYSIS COMPLETE";
 
  }catch(error){
   console.error("AI Error:",error);
