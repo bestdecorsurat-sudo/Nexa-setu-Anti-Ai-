@@ -776,11 +776,11 @@ $("aiResult").textContent=
  "⚠️ RISK LEVEL: "+report.risk_level+"\n\n"+
  "🔍 REASONS:\n"+
  (report.reasons||[]).map(x=>"• "+x).join("\n")+
- "\n\n🚨 WARNING SIGNS:\n"+
+ "\n\n━━━━━━━━━━━━━━━━━━━━\n\n🚨 WARNING SIGNS:\n"+
  (report.warning_signs||[]).map(x=>"• "+x).join("\n")+
- "\n\n✅ RECOMMENDED ACTION:\n"+
+ "\n\n━━━━━━━━━━━━━━━━━━━━\n\n✅ RECOMMENDED ACTION:\n"+
  (report.recommended_action||"No recommendation available")+
- "\n\n📊 CONFIDENCE:\n"+
+ "\n\n━━━━━━━━━━━━━━━━━━━━\n\n📊 CONFIDENCE:\n"+
  (report.confidence_note||"Not available");
 
 $("aiResult").style.color="#65e6b0";
